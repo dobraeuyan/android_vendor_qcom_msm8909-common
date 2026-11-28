@@ -52,11 +52,6 @@
             <Limit name="measured-frame-rate-1280x720" range="32-32" />
             <Limit name="measured-frame-rate-1920x1080" range="13-13" />
         </MediaCodec>
-        <MediaCodec name="OMX.google.vp9.encoder" type="video/x-vnd.on2.vp9" update="true">
-            <Limit name="measured-frame-rate-320x180" range="35-35" />
-            <Limit name="measured-frame-rate-640x360" range="10-10" />
-            <Limit name="measured-frame-rate-1280x720" range="5-5" />
-        </MediaCodec>
     </Encoders>
     <Decoders>
        <MediaCodec name="OMX.qcom.video.decoder.avc" type="video/avc" update="true">
@@ -93,7 +88,6 @@
                 <Limit name="measured-frame-rate-176x144" range="340-340" />
             </Type>
         </MediaCodec>
-        <!--modify by dongkai for Q6005-1141-->
         <MediaCodec name="OMX.google.hevc.decoder" type="video/hevc" update="true">
             <Limit name="measured-frame-rate-352x288" range="152-161" />
             <Limit name="measured-frame-rate-640x360" range="94-94" />
@@ -113,8 +107,6 @@
             <Limit name="measured-frame-rate-1280x720" range="26-27" />
             <Limit name="measured-frame-rate-1920x1080" range="20-20" />
         </MediaCodec>
-        <!-- h263sw/mpeg4sw perf updates removed: those QTI SW decoders were dropped
-             from media_codecs.xml; updating a non-existent codec returns BAD_VALUE. -->
     </Decoders>
 </MediaCodecs>
 

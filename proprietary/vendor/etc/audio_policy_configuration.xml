@@ -107,7 +107,7 @@
                 <!-- Output devices declaration, i.e. Sink DEVICE PORT -->
                 <devicePort tagName="Earpiece" type="AUDIO_DEVICE_OUT_EARPIECE" role="sink">
                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
-                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_IN_MONO"/>
+                            samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_MONO"/>
                 </devicePort>
                 <devicePort tagName="Speaker" role="sink" type="AUDIO_DEVICE_OUT_SPEAKER">
                     <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
@@ -171,11 +171,6 @@
                        sources="primary output,deep_buffer,compressed_offload,BT SCO Headset Mic,Telephony Rx"/>
                 <route type="mix" sink="Wired Headphones"
                        sources="primary output,deep_buffer,compressed_offload,BT SCO Headset Mic,Telephony Rx"/>
-                <!-- x104: BT SCO output devices estaban declarados pero sin route (orfanos).
-                     Al conectar un headset BT, createDevice(0x20=BT SCO Headset) hacia
-                     getDevice(exact)=null y se pasaba a importAudioPort(force=true) sin guard
-                     -> SIGSEGV en audioserver en bucle. Rutearlos da el device descriptor real
-                     que getDevice necesita. -->
                 <route type="mix" sink="BT SCO"
                        sources="primary output,deep_buffer,compressed_offload"/>
                 <route type="mix" sink="BT SCO Headset"

@@ -101,9 +101,6 @@
             <Feature name="adaptive-playback" />
             <Limit name="concurrent-instances" max="8" />
         </MediaCodec>
-        <!-- Legacy QTI software decoders (divx/divx4/mpeg4sw/h263sw) removed:
-             no valid Codec2 role in Android 10 and superseded by c2.android.* SW codecs.
-             They caused MediaCodecsXmlParser role errors that aborted the whole OMX list. -->
     </Decoders>
-    <Include href="media_codecs_google_video.xml" />
+    <Include href="media_codecs_google_video_le.xml" />
 </MediaCodecs>

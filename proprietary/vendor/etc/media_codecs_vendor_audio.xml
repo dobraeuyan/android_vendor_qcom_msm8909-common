@@ -18,16 +18,5 @@
 -->
 <Included>
     <Decoders>
-        <!-- SimpleOMXComponet based software decoder-->
-        <MediaCodec name="OMX.qti.audio.decoder.flac" type="audio/flac" >
-            <Limit name="concurrent-instances" max="10" />
-        </MediaCodec>
-    <!-- Bloque DOLBY_UDC/DOLBY_AC4 eliminado 20260719: declaraba
-         OMX.dolby.{ac3,eac3,eac3_joc,ac4}.decoder, componentes que NUNCA se
-         registran porque no se envía ninguna lib que los implemente (ni la
-         enviaba el stock: AC3/E-AC3 dan NO_EXTRACTOR también ahí). Se quita
-         junto con el resto de Dolby; blob_fixup lo vuelve a quitar en cada
-         extracción. -->
-    <!--modify by dongkai for Q6005-1141-->
     </Decoders>
 </Included>
